@@ -255,6 +255,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
+    .ch-3 { background: #ea580c; }
     .ch-4 { background: #0284c7; }
     .ch-5a { background: #d71920; }
     .ch-5b { background: #7c3aed; }
@@ -411,7 +412,7 @@
       </div>
 
       <div class="hero-stats">
-        <span class="stat-pill">মোট ৪টি ডেমো সিমুলেশন</span>
+        <span class="stat-pill">মোট ৫টি ডেমো সিমুলেশন</span>
         <span class="stat-pill">ডায়নামিক বোর্ড পরীক্ষার সমাধান</span>
         <span class="stat-pill">LaTeX সূত্র চার্ট ও টিপস</span>
         <span class="stat-pill">মোবাইল ও ডেস্কটপ বান্ধব</span>
@@ -421,7 +422,8 @@
     <!-- ==================== CHAPTER FILTER & SEARCH ==================== -->
     <nav class="filter-bar" aria-label="অধ্যায় অনুযায়ী ফিল্টার">
       <div class="filter-tabs" role="tablist">
-        <button class="filter-btn active" data-chapter="all" type="button">সবগুলো (৪)</button>
+        <button class="filter-btn active" data-chapter="all" type="button">সবগুলো (৫)</button>
+        <button class="filter-btn" data-chapter="ch3" type="button">অধ্যায়-৩: বল ও সংঘর্ষ</button>
         <button class="filter-btn" data-chapter="ch4" type="button">অধ্যায়-৪: কাজ ও ক্ষমতা</button>
         <button class="filter-btn" data-chapter="ch5" type="button">অধ্যায়-৫: চাপ ও স্থিতিস্থাপকতা</button>
         <button class="filter-btn" data-chapter="ch7" type="button">অধ্যায়-৭: তরঙ্গ ও শব্দ</button>
@@ -431,6 +433,51 @@
 
     <!-- ==================== 4 SIMULATION CARDS ==================== -->
     <main class="cards-grid" id="cardsGrid">
+
+      <!-- CARD 0: Collision & Momentum Conservation (Chapter 3) -->
+      <article class="sim-card" data-chapter="ch3" data-keywords="সংঘর্ষ ভরবেগ সংরক্ষণ বল স্থিতিস্থাপক অস্থিতিস্থাপক গাড়ি collision momentum">
+        <div class="card-thumb">
+          <svg viewBox="0 0 460 164" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="460" height="164" fill="#eef6ff"/>
+            <!-- Road -->
+            <rect x="0" y="114" width="460" height="36" fill="#334155"/>
+            <line x1="0" y1="114" x2="460" y2="114" stroke="#1b2432" stroke-width="2"/>
+            <line x1="12" y1="132" x2="448" y2="132" stroke="#f8fafc" stroke-width="2.2" stroke-dasharray="16 14" opacity="0.65"/>
+            <rect x="0" y="150" width="460" height="14" fill="#e6dfd4"/>
+            <!-- Blue Car (Left) -->
+            <path d="M 64,122 L 64,106 L 86,104 L 98,86 L 130,86 L 144,104 L 154,108 L 154,122 Z" fill="#2563eb" stroke="#1b2432" stroke-width="1.8"/>
+            <circle cx="84" cy="122" r="9" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="136" cy="122" r="9" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Blue Velocity Arrow -->
+            <line x1="88" y1="68" x2="142" y2="68" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M 132,62 L 145,68 L 132,74" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Impact Starburst -->
+            <polygon points="228,84 234,98 248,94 238,105 250,113 235,114 238,128 228,118 218,128 221,114 206,113 218,105 208,94 222,98" fill="#fde047" stroke="#ea580c" stroke-width="1.6"/>
+            <!-- Red Truck (Right) -->
+            <path d="M 294,122 L 294,105 L 308,103 L 318,82 L 382,82 L 388,105 L 388,122 Z" fill="#dc2626" stroke="#1b2432" stroke-width="1.8"/>
+            <circle cx="316" cy="122" r="9.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="368" cy="122" r="9.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Red Velocity Arrow -->
+            <line x1="364" y1="68" x2="314" y2="68" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M 324,62 L 311,68 L 324,74" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <span class="chapter-pill ch-3">অধ্যায়-৩ • CONCEPT-2</span>
+          <span class="formula-badge">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</span>
+        </div>
+        <div class="card-body">
+          <h2>সংঘর্ষ ও ভরবেগের সংরক্ষণসূত্র</h2>
+          <p>দুটি গাড়ির মিলিত (অস্থিতিস্থাপক) ও স্থিতিস্থাপক সংঘর্ষ, নিউটনের ৩য় সূত্রের ক্রিয়া-প্রতিক্রিয়া, গতিশক্তি সংরক্ষণ যাচাই ও বোর্ড পরীক্ষার ডায়নামিক সমাধান।</p>
+          <div class="tag-row">
+            <span class="mini-tag">মিলিত ও স্থিতিস্থাপক</span>
+            <span class="mini-tag">কু.বো. ’১৫ / ঢা.বো. ’২৩</span>
+            <span class="mini-tag">ধীর গতি ও অডিও</span>
+          </div>
+          <div class="card-footer">
+            <span class="file-note">collision.html</span>
+            <a class="launch-btn" href="collision.html">সিমুলেশন খুলুন &rarr;</a>
+          </div>
+        </div>
+      </article>
 
       <!-- CARD 1: Work and Power -->
       <article class="sim-card" data-chapter="ch4" data-keywords="কাজ ক্ষমতা পাম্প সিঁড়ি সোপান বল সরণ work power mgh">
