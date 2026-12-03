@@ -602,33 +602,26 @@
           <text id="hudTimer" x="232" y="74" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">t = ০.০ s</text>
         </g>
 
-        <!-- ==================== SCENE 1: WATER PUMP TO ROOFTOP TANK ==================== -->
+        <!-- ==================== SCENE 1: WATER PUMP TO ROOFTOP TANK (DYNAMIC SIZING!) ==================== -->
         <g id="scenePump">
-          <!-- Ground & Underground Reservoir -->
           <rect x="0" y="388" width="1000" height="92" fill="#e5dfd5"/>
           <line x1="20" y1="388" x2="980" y2="388" stroke="#1b2432" stroke-width="2.4"/>
 
-          <!-- Underground Water Tank (Left) -->
-          <rect x="130" y="394" width="170" height="72" rx="6" fill="#ffffff" class="ink"/>
+          <!-- Dynamic Underground Water Reservoir (scales with water volume m!) -->
+          <rect id="resBox" x="130" y="394" width="170" height="72" rx="6" fill="#ffffff" class="ink"/>
           <rect id="pumpSourceWater" x="132" y="408" width="166" height="56" rx="4" fill="url(#waterGrad)"/>
-          <text x="215" y="440" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">নিচের রিজার্ভার</text>
+          <text id="resLabel" x="215" y="440" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">নিচের রিজার্ভার</text>
 
-          <!-- Multi-story Building (Center-Right) -->
-          <rect x="520" y="148" width="230" height="240" rx="4" fill="#f8fafc" class="ink"/>
-          <!-- Building Windows -->
-          <g fill="#dbeafe" stroke="#64748b" stroke-width="1.4">
-            <rect x="546" y="176" width="38" height="32" rx="3"/><rect x="616" y="176" width="38" height="32" rx="3"/><rect x="686" y="176" width="38" height="32" rx="3"/>
-            <rect x="546" y="232" width="38" height="32" rx="3"/><rect x="616" y="232" width="38" height="32" rx="3"/><rect x="686" y="232" width="38" height="32" rx="3"/>
-            <rect x="546" y="288" width="38" height="32" rx="3"/><rect x="616" y="288" width="38" height="32" rx="3"/><rect x="686" y="288" width="38" height="32" rx="3"/>
-          </g>
-          <!-- Building Door -->
-          <rect x="614" y="340" width="42" height="48" rx="3" fill="#94a3b8" class="thin-ink"/>
+          <!-- Dynamic Multi-story Building (height & floors scale with roof height h!) -->
+          <rect id="bldgBody" x="520" y="168" width="230" height="220" rx="4" fill="#f8fafc" class="ink"/>
+          <g id="bldgWindows" fill="#dbeafe" stroke="#64748b" stroke-width="1.4"></g>
+          <rect x="614" y="344" width="42" height="44" rx="3" fill="#94a3b8" class="thin-ink"/>
 
-          <!-- Rooftop Water Tank -->
-          <rect x="558" y="64" width="154" height="84" rx="8" fill="#ffffff" class="ink"/>
-          <rect id="roofTankWater" x="560" y="146" width="150" height="0" rx="4" fill="url(#waterGrad)"/>
-          <text x="635" y="52" font-size="13" font-weight="800" fill="#1b2432" text-anchor="middle">ছাদের পানির ট্যাংক</text>
-          <text id="pumpTankLitreTxt" x="635" y="108" font-size="13.5" font-weight="800" fill="#0c4a6e" text-anchor="middle">১০০০ লিটার (১০০০ kg)</text>
+          <!-- Dynamic Rooftop Water Tank (scales with water volume m & sits on roof!) -->
+          <rect id="roofTankBox" x="558" y="88" width="154" height="80" rx="8" fill="#ffffff" class="ink"/>
+          <rect id="roofTankWater" x="560" y="166" width="150" height="0" rx="4" fill="url(#waterGrad)"/>
+          <text id="roofTankTitle" x="635" y="76" font-size="12.5" font-weight="800" fill="#1b2432" text-anchor="middle">ছাদের পানির ট্যাংক</text>
+          <text id="pumpTankLitreTxt" x="635" y="130" font-size="13" font-weight="800" fill="#0c4a6e" text-anchor="middle">১০০০ লিটার (১০০০ kg)</text>
 
           <!-- Electric Motor Pump Unit -->
           <g transform="translate(340, 344)">
@@ -641,110 +634,106 @@
             <text x="68" y="22" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">পাম্প</text>
           </g>
 
-          <!-- Delivery Pipe from Reservoir -> Pump -> Rooftop Tank -->
-          <path d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,84 L 558,84"
+          <!-- Dynamic Delivery Pipe (auto-routes to roof tank top!) -->
+          <path id="pipeOuter" d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,108 L 558,108"
                 fill="none" stroke="#1b2432" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,84 L 558,84"
+          <path id="pipeInner" d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,108 L 558,108"
                 fill="none" stroke="#bae6fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Animated Water Flow Stream inside Pipe -->
-          <path id="waterFlowPath" d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,84 L 558,84"
+          <path id="waterFlowPath" d="M 215,408 L 215,366 L 340,366 M 436,366 L 478,366 L 478,108 L 558,108"
                 fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
 
-          <!-- Height Dimension Bracket (h) on Right -->
+          <!-- Dynamic Height Dimension Bracket (h) -->
           <g transform="translate(792, 0)">
-            <line x1="0" y1="148" x2="0" y2="388" stroke="#059669" stroke-width="2.4"/>
-            <line x1="-10" y1="148" x2="10" y2="148" stroke="#059669" stroke-width="2.4"/>
+            <line id="pumpHLine" x1="0" y1="168" x2="0" y2="388" stroke="#059669" stroke-width="2.4"/>
+            <line id="pumpHTickTop" x1="-10" y1="168" x2="10" y2="168" stroke="#059669" stroke-width="2.4"/>
             <line x1="-10" y1="388" x2="10" y2="388" stroke="#059669" stroke-width="2.4"/>
-            <rect x="16" y="242" width="144" height="46" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
-            <text x="88" y="259" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">ছাদের উচ্চতা (h)</text>
-            <text id="pumpHeightTxt" x="88" y="277" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">h = ৩০ m</text>
+            <g id="pumpHBadge" transform="translate(16, 255)">
+              <rect x="0" y="0" width="146" height="46" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+              <text x="73" y="17" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">ছাদের উচ্চতা (h)</text>
+              <text id="pumpHeightTxt" x="73" y="35" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">h = ৩০ m</text>
+            </g>
           </g>
         </g>
 
-        <!-- ==================== SCENE 2: STEPPING UP STAIRS ==================== -->
+        <!-- ==================== SCENE 2: STEPPING UP STAIRS (DYNAMIC BOY & STAIRS!) ==================== -->
         <g id="sceneStair" style="display:none;">
-          <!-- Floor -->
           <rect x="0" y="408" width="1000" height="72" fill="#e5dfd5"/>
           <line x1="20" y1="408" x2="980" y2="408" stroke="#1b2432" stroke-width="2.4"/>
 
-          <!-- Staircase (10 visual steps from x=210,y=408 up to x=710,y=148) -->
-          <path d="M 210,408 L 210,382 L 260,382 L 260,356 L 310,356 L 310,330 L 360,330 L 360,304 L 410,304 L 410,278 L 460,278 L 460,252 L 510,252 L 510,226 L 560,226 L 560,200 L 610,200 L 610,174 L 660,174 L 660,148 L 760,148 L 760,408 Z"
-                fill="#cbd5e1" class="ink"/>
+          <!-- Dynamic Staircase Path (height & step count scale with slider!) -->
+          <path id="stairPath" d="" fill="#cbd5e1" class="ink"/>
 
-          <!-- Climbing Boy Character (moves smoothly up the stairs!) -->
+          <!-- Dynamic Climbing Boy (body plumpness scales visibly with weight m!) -->
           <g id="stairClimber" transform="translate(235, 382)">
-            <!-- Legs -->
-            <line id="legL" x1="0" y1="-26" x2="-10" y2="0" stroke="#1b2432" stroke-width="5.5" stroke-linecap="round"/>
-            <line id="legR" x1="0" y1="-26" x2="12" y2="-6" stroke="#1b2432" stroke-width="5.5" stroke-linecap="round"/>
-            <!-- Torso -->
-            <rect x="-11" y="-60" width="22" height="36" rx="8" fill="#0284c7" class="thin-ink"/>
-            <!-- Arm -->
-            <line x1="6" y1="-52" x2="20" y2="-36" stroke="#f5cba7" stroke-width="5" stroke-linecap="round"/>
-            <!-- Head -->
-            <circle cx="0" cy="-73" r="13" fill="#f5cba7" class="thin-ink"/>
-            <path d="M -13,-76 C -11,-89 11,-89 13,-76 Z" fill="#1b2432"/>
+            <line id="legL" x1="-3" y1="-26" x2="-10" y2="0" stroke="#1b2432" stroke-width="6" stroke-linecap="round"/>
+            <line id="legR" x1="3" y1="-26" x2="12" y2="-6" stroke="#1b2432" stroke-width="6" stroke-linecap="round"/>
+            <!-- Rounded Torso/Belly that grows noticeably wider & plumper as mass m increases! -->
+            <ellipse id="boyBelly" cx="0" cy="-42" rx="13" ry="19" fill="#0284c7" class="thin-ink"/>
+            <line id="boyArm" x1="8" y1="-48" x2="22" y2="-34" stroke="#f5cba7" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Head (slightly rounder cheeks with higher weight) -->
+            <ellipse id="boyHead" cx="0" cy="-73" rx="13" ry="12.5" fill="#f5cba7" class="thin-ink"/>
+            <path id="boyHair" d="M -13,-76 C -11,-89 11,-89 13,-76 Z" fill="#1b2432"/>
             <!-- Mass Badge -->
-            <rect x="-40" y="-114" width="80" height="24" rx="7" fill="#ffe4e6" stroke="#d71920" stroke-width="1.5"/>
+            <rect x="-42" y="-114" width="84" height="24" rx="7" fill="#ffe4e6" stroke="#d71920" stroke-width="1.5"/>
             <text id="stairMassTxt" x="0" y="-101.5" font-size="12" font-weight="800" fill="#9f1239" text-anchor="middle" dominant-baseline="central">m = ৩৫ kg</text>
           </g>
 
-          <!-- Vertical Height Bracket (h = n x 20cm) on Right -->
+          <!-- Dynamic Vertical Height Bracket (h) -->
           <g transform="translate(800, 0)">
-            <line x1="0" y1="148" x2="0" y2="408" stroke="#059669" stroke-width="2.4"/>
-            <line x1="-10" y1="148" x2="10" y2="148" stroke="#059669" stroke-width="2.4"/>
+            <line id="stairHLine" x1="0" y1="220" x2="0" y2="408" stroke="#059669" stroke-width="2.4"/>
+            <line id="stairHTickTop" x1="-10" y1="220" x2="10" y2="220" stroke="#059669" stroke-width="2.4"/>
             <line x1="-10" y1="408" x2="10" y2="408" stroke="#059669" stroke-width="2.4"/>
-            <rect x="16" y="246" width="154" height="58" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
-            <text id="stairStepsTxt" x="93" y="265" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">২০টি ধাপ × ২০ cm</text>
-            <text id="stairHeightTxt" x="93" y="286" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">মোট উচ্চতা h = ৪.০ m</text>
+            <g id="stairHBadge" transform="translate(16, 285)">
+              <rect x="0" y="0" width="154" height="58" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+              <text id="stairStepsTxt" x="77" y="19" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">২০টি ধাপ × ২০ cm</text>
+              <text id="stairHeightTxt" x="77" y="40" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">মোট উচ্চতা h = ৪.০ m</text>
+            </g>
           </g>
         </g>
 
-        <!-- ==================== SCENE 3: HORIZONTAL FORCE & DISPLACEMENT ==================== -->
+        <!-- ==================== SCENE 3: HORIZONTAL FORCE & DISPLACEMENT (DYNAMIC CRATE & BRACKET!) ==================== -->
         <g id="scenePush" style="display:none;">
           <rect x="0" y="382" width="1000" height="98" fill="#e5dfd5"/>
           <line x1="30" y1="382" x2="970" y2="382" stroke="#1b2432" stroke-width="2.4"/>
 
-          <!-- Movable Pusher + Crate Assembly -->
+          <!-- Movable Pusher + Dynamic Crate Assembly -->
           <g id="pushAssembly" transform="translate(0, 0)">
-            <!-- Person pushing -->
-            <g transform="translate(210, 382)">
-              <!-- Back & Front Legs -->
+            <g id="pusherChar" transform="translate(190, 382)">
               <path d="M -28,-48 L -54,0 M -12,-48 L 6,0" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
-              <!-- Torso leaning forward -->
               <path d="M -28,-48 L 8,-102" stroke="#0284c7" stroke-width="24" stroke-linecap="round"/>
-              <!-- Arms pressing crate -->
               <path d="M 4,-92 L 58,-86" stroke="#f5cba7" stroke-width="10" stroke-linecap="round"/>
-              <!-- Head -->
               <circle cx="18" cy="-120" r="16" fill="#f5cba7" class="thin-ink"/>
               <path d="M 3,-124 C 6,-139 30,-139 33,-124 Z" fill="#1b2432"/>
             </g>
 
-            <!-- Wooden Cargo Crate -->
-            <g transform="translate(268, 252)">
-              <rect x="0" y="0" width="136" height="130" rx="6" fill="url(#crateGrad)" class="ink"/>
-              <line x1="12" y1="12" x2="124" y2="118" stroke="#92400e" stroke-width="4" opacity="0.45"/>
-              <line x1="124" y1="12" x2="12" y2="118" stroke="#92400e" stroke-width="4" opacity="0.45"/>
-              <rect x="10" y="10" width="116" height="110" fill="none" stroke="#92400e" stroke-width="3" opacity="0.5"/>
-              <rect x="26" y="48" width="84" height="32" rx="6" fill="#ffffff" opacity="0.94"/>
-              <text x="68" y="64.5" font-size="13" font-weight="800" fill="#78350f" text-anchor="middle" dominant-baseline="central">ভারী বাক্স</text>
+            <!-- Wooden Cargo Crate (scales larger & heavier as Force F increases!) -->
+            <g id="crateGroup" transform="translate(248, 382) scale(1)">
+              <rect x="0" y="-120" width="126" height="120" rx="6" fill="url(#crateGrad)" class="ink"/>
+              <line x1="12" y1="-108" x2="114" y2="-12" stroke="#92400e" stroke-width="4" opacity="0.45"/>
+              <line x1="114" y1="-108" x2="12" y2="-12" stroke="#92400e" stroke-width="4" opacity="0.45"/>
+              <rect x="10" y="-110" width="106" height="100" fill="none" stroke="#92400e" stroke-width="3" opacity="0.5"/>
+              <rect x="22" y="-76" width="82" height="32" rx="6" fill="#ffffff" opacity="0.94"/>
+              <text x="63" y="-59.5" font-size="12.5" font-weight="800" fill="#78350f" text-anchor="middle" dominant-baseline="central">ভারী বাক্স</text>
             </g>
 
-            <!-- Applied Force Arrow (F) -->
-            <g transform="translate(414, 315)">
-              <line x1="0" y1="0" x2="132" y2="0" stroke="#d71920" stroke-width="5" stroke-linecap="round"/>
-              <path d="M 116,-11 L 136,0 L 116,11" fill="none" stroke="#d71920" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="8" y="-44" width="118" height="32" rx="8" fill="#ffe4e6" stroke="#d71920" stroke-width="1.6"/>
-              <text id="pushForceTxt" x="67" y="-27.5" font-size="13" font-weight="800" fill="#9f1239" text-anchor="middle" dominant-baseline="central">বল F = ১৫০ N</text>
+            <!-- Dynamic Force Arrow (F) -->
+            <g id="pushForceGroup" transform="translate(384, 315)">
+              <line id="pushFLine" x1="0" y1="0" x2="110" y2="0" stroke="#d71920" stroke-width="5" stroke-linecap="round"/>
+              <path id="pushFHead" d="M 94,-11 L 114,0 L 94,11" fill="none" stroke="#d71920" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="4" y="-44" width="118" height="32" rx="8" fill="#ffe4e6" stroke="#d71920" stroke-width="1.6"/>
+              <text id="pushForceTxt" x="63" y="-27.5" font-size="13" font-weight="800" fill="#9f1239" text-anchor="middle" dominant-baseline="central">বল F = ১৫০ N</text>
             </g>
           </g>
 
-          <!-- Displacement Bracket (s) along bottom -->
+          <!-- Dynamic Displacement Bracket (s) -->
           <g transform="translate(0, 418)">
-            <line x1="268" y1="0" x2="730" y2="0" stroke="#0284c7" stroke-width="2.4"/>
-            <line x1="268" y1="-10" x2="268" y2="10" stroke="#0284c7" stroke-width="2.4"/>
-            <line x1="730" y1="-10" x2="730" y2="10" stroke="#0284c7" stroke-width="2.4"/>
-            <rect x="424" y="-17" width="150" height="34" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
-            <text id="pushDispTxt" x="499" y="0.5" font-size="13.5" font-weight="800" fill="#0369a1" text-anchor="middle" dominant-baseline="central">সরণ s = ১২ m</text>
+            <line id="dispLine" x1="248" y1="0" x2="640" y2="0" stroke="#0284c7" stroke-width="2.4"/>
+            <line x1="248" y1="-10" x2="248" y2="10" stroke="#0284c7" stroke-width="2.4"/>
+            <line id="dispTickR" x1="640" y1="-10" x2="640" y2="10" stroke="#0284c7" stroke-width="2.4"/>
+            <g id="dispPillGroup" transform="translate(444, 0)">
+              <rect x="-76" y="-17" width="152" height="34" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+              <text id="pushDispTxt" x="0" y="0.5" font-size="13.5" font-weight="800" fill="#0369a1" text-anchor="middle" dominant-baseline="central">সরণ s = ১২ m</text>
+            </g>
           </g>
         </g>
       </svg>
@@ -958,21 +947,46 @@
       const sceneStair = document.getElementById('sceneStair');
       const scenePush = document.getElementById('scenePush');
 
-      const roofTankWater = document.getElementById('roofTankWater');
+      const resBox = document.getElementById('resBox');
+      const resLabel = document.getElementById('resLabel');
       const pumpSourceWater = document.getElementById('pumpSourceWater');
+      const bldgBody = document.getElementById('bldgBody');
+      const bldgWindows = document.getElementById('bldgWindows');
+      const roofTankBox = document.getElementById('roofTankBox');
+      const roofTankWater = document.getElementById('roofTankWater');
+      const roofTankTitle = document.getElementById('roofTankTitle');
       const pumpRotor = document.getElementById('pumpRotor');
+      const pipeOuter = document.getElementById('pipeOuter');
+      const pipeInner = document.getElementById('pipeInner');
       const waterFlowPath = document.getElementById('waterFlowPath');
+      const pumpHLine = document.getElementById('pumpHLine');
+      const pumpHTickTop = document.getElementById('pumpHTickTop');
+      const pumpHBadge = document.getElementById('pumpHBadge');
       const pumpTankLitreTxt = document.getElementById('pumpTankLitreTxt');
       const pumpHeightTxt = document.getElementById('pumpHeightTxt');
 
+      const stairPath = document.getElementById('stairPath');
       const stairClimber = document.getElementById('stairClimber');
       const legL = document.getElementById('legL');
       const legR = document.getElementById('legR');
+      const boyBelly = document.getElementById('boyBelly');
+      const boyHead = document.getElementById('boyHead');
+      const boyArm = document.getElementById('boyArm');
+      const stairHLine = document.getElementById('stairHLine');
+      const stairHTickTop = document.getElementById('stairHTickTop');
+      const stairHBadge = document.getElementById('stairHBadge');
       const stairMassTxt = document.getElementById('stairMassTxt');
       const stairStepsTxt = document.getElementById('stairStepsTxt');
       const stairHeightTxt = document.getElementById('stairHeightTxt');
 
       const pushAssembly = document.getElementById('pushAssembly');
+      const crateGroup = document.getElementById('crateGroup');
+      const pushForceGroup = document.getElementById('pushForceGroup');
+      const pushFLine = document.getElementById('pushFLine');
+      const pushFHead = document.getElementById('pushFHead');
+      const dispLine = document.getElementById('dispLine');
+      const dispTickR = document.getElementById('dispTickR');
+      const dispPillGroup = document.getElementById('dispPillGroup');
       const pushForceTxt = document.getElementById('pushForceTxt');
       const pushDispTxt = document.getElementById('pushDispTxt');
 
@@ -1106,28 +1120,156 @@
         hudTimer.textContent = `t = ${toBn(elapsed.toFixed(1))} s`;
 
         if (state.mode === 'pump') {
-          const tankH = Math.max(0, Math.min(78, p * 76));
-          roofTankWater.setAttribute('y', (146 - tankH).toFixed(1));
-          roofTankWater.setAttribute('height', tankH.toFixed(1));
-          const srcH = 56 - p * 34;
-          pumpSourceWater.setAttribute('y', (464 - srcH).toFixed(1));
+          // 1. Dynamic Underground Reservoir & Rooftop Tank size from water mass m (100..2000 kg)
+          const volNorm = (phys.m - 100) / 1900; // 0..1
+          const resW = 110 + volNorm * 110;      // 110..220 px
+          const resH = 44 + volNorm * 38;        // 44..82 px
+          const resX = 215 - resW / 2;
+          resBox.setAttribute('x', resX.toFixed(1));
+          resBox.setAttribute('width', resW.toFixed(1));
+          resBox.setAttribute('height', resH.toFixed(1));
+          resLabel.setAttribute('x', (resX + (resW - 24) / 2).toFixed(1));
+          resLabel.setAttribute('y', (394 + resH * 0.62).toFixed(1));
+
+          const maxSrcH = resH - 10;
+          const srcH = Math.max(8, maxSrcH * (1 - p * 0.68));
+          pumpSourceWater.setAttribute('x', (resX + 2).toFixed(1));
+          pumpSourceWater.setAttribute('width', (resW - 4).toFixed(1));
+          pumpSourceWater.setAttribute('y', (394 + resH - 2 - srcH).toFixed(1));
           pumpSourceWater.setAttribute('height', srcH.toFixed(1));
+
+          // 2. Dynamic Building Height & Floors from height h (5..50 m)
+          const hNorm = (phys.h - 5) / 45;        // 0..1
+          const bldgH = 82 + hNorm * 198;         // 82..280 px (ground y=388)
+          const roofY = 388 - bldgH;
+          bldgBody.setAttribute('y', roofY.toFixed(1));
+          bldgBody.setAttribute('height', bldgH.toFixed(1));
+
+          // Generate realistic floor windows dynamically!
+          const floors = Math.max(1, Math.min(5, Math.round(1 + hNorm * 4)));
+          const floorGap = (bldgH - 54) / Math.max(1, floors);
+          let winSvg = '';
+          for (let f = 0; f < floors; f++) {
+            const wy = roofY + 14 + f * floorGap;
+            if (wy + 24 < 342) {
+              winSvg += `<rect x="546" y="${wy.toFixed(1)}" width="36" height="24" rx="3"/>`;
+              winSvg += `<rect x="617" y="${wy.toFixed(1)}" width="36" height="24" rx="3"/>`;
+              winSvg += `<rect x="688" y="${wy.toFixed(1)}" width="36" height="24" rx="3"/>`;
+            }
+          }
+          bldgWindows.innerHTML = winSvg;
+
+          // 3. Dynamic Rooftop Tank resting right on roofY
+          const tankW = 104 + volNorm * 96;       // 104..200 px
+          const tankH = 44 + volNorm * 42;        // 44..86 px
+          const tankX = 635 - tankW / 2;
+          const tankY = roofY - tankH;
+          roofTankBox.setAttribute('x', tankX.toFixed(1));
+          roofTankBox.setAttribute('y', tankY.toFixed(1));
+          roofTankBox.setAttribute('width', tankW.toFixed(1));
+          roofTankBox.setAttribute('height', tankH.toFixed(1));
+          roofTankTitle.setAttribute('y', (tankY - 10).toFixed(1));
+          pumpTankLitreTxt.setAttribute('y', (tankY + tankH * 0.56).toFixed(1));
+
+          const fillH = Math.max(0, p * (tankH - 6));
+          roofTankWater.setAttribute('x', (tankX + 2).toFixed(1));
+          roofTankWater.setAttribute('width', (tankW - 4).toFixed(1));
+          roofTankWater.setAttribute('y', (roofY - 2 - fillH).toFixed(1));
+          roofTankWater.setAttribute('height', fillH.toFixed(1));
+
+          // 4. Dynamic Delivery Pipe connecting Reservoir -> Pump -> Roof Tank
+          const inletY = tankY + 14;
+          const pipeInX = resX + resW - 18;
+          const pipeD = `M ${pipeInX.toFixed(1)},${(394 + resH - 12).toFixed(1)} L ${pipeInX.toFixed(1)},366 L 340,366 M 436,366 L 478,366 L 478,${inletY.toFixed(1)} L ${tankX.toFixed(1)},${inletY.toFixed(1)}`;
+          pipeOuter.setAttribute('d', pipeD);
+          pipeInner.setAttribute('d', pipeD);
+          waterFlowPath.setAttribute('d', pipeD);
+
+          // 5. Dynamic Height Bracket (h)
+          pumpHLine.setAttribute('y1', roofY.toFixed(1));
+          pumpHTickTop.setAttribute('y1', roofY.toFixed(1));
+          pumpHTickTop.setAttribute('y2', roofY.toFixed(1));
+          pumpHBadge.setAttribute('transform', `translate(16, ${(roofY + bldgH * 0.5 - 23).toFixed(1)})`);
+
           pumpRotor.setAttribute('transform', `translate(30, 22) rotate(${state.rotorAngle.toFixed(1)})`);
           waterFlowPath.setAttribute('stroke-dashoffset', state.flowOffset.toFixed(1));
           waterFlowPath.setAttribute('opacity', state.running || p > 0 ? '1' : '0.35');
+
         } else if (state.mode === 'stair') {
-          // Climb 10 visual steps cleanly along diagonal from (235, 382) to (700, 148)
-          const stepIndex = Math.min(9, Math.floor(p * 10));
-          const localFrac = (p * 10) - stepIndex;
-          const x = 235 + p * 455;
-          const y = 382 - p * 234 - Math.sin(localFrac * Math.PI) * 8;
-          stairClimber.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-          const swing = state.running ? Math.sin(p * Math.PI * 20) * 10 : 0;
+          // 1. Dynamic Staircase Height & Visual Steps from step count (10..40)
+          const stepNorm = (phys.steps - 10) / 30;  // 0..1
+          const totalRise = 110 + stepNorm * 165;   // 110..275 px
+          const topY = 408 - totalRise;
+          const visSteps = Math.round(5 + stepNorm * 9); // 5..14 visual steps
+          const startX = 210;
+          const runTotal = 460;
+          const stepW = runTotal / visSteps;
+          const stepH = totalRise / visSteps;
+
+          let d = `M ${startX},408`;
+          for (let i = 0; i < visSteps; i++) {
+            const curX = startX + i * stepW;
+            const curTopY = 408 - (i + 1) * stepH;
+            d += ` L ${curX.toFixed(1)},${curTopY.toFixed(1)} L ${(curX + stepW).toFixed(1)},${curTopY.toFixed(1)}`;
+          }
+          d += ` L 760,${topY.toFixed(1)} L 760,408 Z`;
+          stairPath.setAttribute('d', d);
+
+          // Update Stair Height Bracket
+          stairHLine.setAttribute('y1', topY.toFixed(1));
+          stairHTickTop.setAttribute('y1', topY.toFixed(1));
+          stairHTickTop.setAttribute('y2', topY.toFixed(1));
+          stairHBadge.setAttribute('transform', `translate(16, ${(topY + totalRise * 0.5 - 29).toFixed(1)})`);
+
+          // 2. Dynamic Boy Body Plumpness from weight m (20..80 kg) — heavier = noticeably chubbier!
+          const mNorm = (phys.m - 20) / 60;         // 0..1
+          const bellyRx = 9.5 + mNorm * 14.5;       // 9.5..24 px wide belly!
+          const bellyRy = 17 + mNorm * 5;
+          const headRx = 11.5 + mNorm * 4.5;
+          const legStroke = 4.5 + mNorm * 4.5;
+          boyBelly.setAttribute('rx', bellyRx.toFixed(1));
+          boyBelly.setAttribute('ry', bellyRy.toFixed(1));
+          boyHead.setAttribute('rx', headRx.toFixed(1));
+          legL.setAttribute('stroke-width', legStroke.toFixed(1));
+          legR.setAttribute('stroke-width', legStroke.toFixed(1));
+          boyArm.setAttribute('x1', (bellyRx * 0.55).toFixed(1));
+          boyArm.setAttribute('x2', (bellyRx * 0.55 + 15).toFixed(1));
+          boyArm.setAttribute('stroke-width', (4.5 + mNorm * 3).toFixed(1));
+
+          // 3. Climber Position along dynamic staircase
+          const stepIdx = Math.min(visSteps - 1, Math.floor(p * visSteps));
+          const localFrac = (p * visSteps) - stepIdx;
+          const cx = startX + stepW * 0.5 + p * (runTotal + 15);
+          const cy = (408 - stepH) - p * (totalRise - stepH) - Math.sin(localFrac * Math.PI) * 7;
+          stairClimber.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+          const swing = state.running ? Math.sin(p * Math.PI * visSteps * 2) * 10 : 0;
           legL.setAttribute('x2', (-10 + swing).toFixed(1));
           legR.setAttribute('x2', (12 - swing).toFixed(1));
+
         } else {
-          // Push crate smoothly right along displacement bracket
-          const dx = p * 326;
+          // 1. Dynamic Crate Size & Force Arrow Length from Force F (20..500 N)
+          const fNorm = (phys.F - 20) / 480;        // 0..1
+          const crateScale = 0.68 + fNorm * 0.62;   // 0.68x (small box) .. 1.30x (massive crate!)
+          const crateW = 126 * crateScale;
+          crateGroup.setAttribute('transform', `translate(248, 382) scale(${crateScale.toFixed(2)})`);
+
+          const arrowLen = 68 + fNorm * 92;         // 68..160 px
+          const arrowX = 248 + crateW + 12;
+          const arrowY = 382 - (60 * crateScale);
+          pushForceGroup.setAttribute('transform', `translate(${arrowX.toFixed(1)}, ${arrowY.toFixed(1)})`);
+          pushFLine.setAttribute('x2', arrowLen.toFixed(1));
+          pushFHead.setAttribute('d', `M ${(arrowLen - 14).toFixed(1)},-11 L ${(arrowLen + 4).toFixed(1)},0 L ${(arrowLen - 14).toFixed(1)},11`);
+
+          // 2. Dynamic Displacement Bracket & Slide Distance from s (2..30 m)
+          const sNorm = (phys.s - 2) / 28;          // 0..1
+          const slideDist = 90 + sNorm * 310;       // 90..400 px
+          const endX = 248 + slideDist;
+          dispLine.setAttribute('x2', endX.toFixed(1));
+          dispTickR.setAttribute('x1', endX.toFixed(1));
+          dispTickR.setAttribute('x2', endX.toFixed(1));
+          dispPillGroup.setAttribute('transform', `translate(${((248 + endX) / 2).toFixed(1)}, 0)`);
+
+          const dx = p * slideDist;
           pushAssembly.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
         }
       }
