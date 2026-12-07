@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRSP Book Layout — CONCEPT-5 : প্যাসকেলের সূত্র (QR Simulation Box)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --page-bg: #eef0f4;
+      --paper: #ffffff;
+      --ink: #111111;
+      --muted: #3f3f46;
+      --banner-bg: #18181b;
+      --accent: #18181b;
+      --qr-tint: #f8f9fa;
+      --qr-border: #18181b;
+      --table-head: #f4f4f5;
+      --font-bn: 'Noto Serif Bengali', 'SolaimanLipi', Georgia, serif;
+    }
+
+    body.color-edition {
+      --banner-bg: linear-gradient(95deg, #1b2432 0%, #263449 74%, #d71920 100%);
+      --accent: #d71920;
+      --qr-tint: #fff8f8;
+      --qr-border: #d71920;
+      --table-head: #fdf6ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--page-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      line-height: 1.5;
+    }
+
+    /* Non-printing Editor Toolbar */
+    .editor-bar {
+      width: 100%;
+      max-width: 920px;
+      background: #ffffff;
+      border: 1px solid #d4d8e1;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .editor-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: var(--font-bn);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f1f5f9;
+    }
+
+    button.active {
+      background: #18181b;
+      border-color: #18181b;
+      color: #ffffff;
+    }
+
+    button.print-btn {
+      background: #d71920;
+      border-color: #d71920;
+      color: #ffffff;
+    }
+
+    button.print-btn:hover {
+      background: #b51319;
+    }
+
+    /* ==================== BOOK PAGE SHEET ==================== */
+    .book-sheet {
+      width: 100%;
+      max-width: 920px;
+      background: var(--paper);
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 26px 34px 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Running Chapter Header */
+    .chapter-running-head {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1.8px dotted #222222;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Concept Dark Banner */
+    .concept-banner {
+      background: var(--banner-bg);
+      color: #ffffff;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    /* Sub-ribbon: প্রয়োজনীয় সূত্রসমূহ */
+    .sub-ribbon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sub-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #18181b 0%, #18181b 78%, rgba(24, 24, 27, 0) 100%);
+      color: #ffffff;
+      padding: 4px 36px 4px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 3px 0 0 3px;
+    }
+
+    body.color-edition .sub-ribbon {
+      background: linear-gradient(90deg, #d71920 0%, #1b2432 76%, rgba(27, 36, 50, 0) 100%);
+    }
+
+    .ribbon-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #18181b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* ==================== FORMULA + QR 4-COLUMN TABLE ==================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.book-formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.8px solid #18181b;
+      font-size: 14.5px;
+      table-layout: fixed;
+    }
+
+    table.book-formula-table th {
+      background: var(--table-head);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: center;
+      padding: 7px 10px;
+      border: 1.3px solid #18181b;
+      font-size: 14.5px;
+    }
+
+    table.book-formula-table th.qr-th {
+      background: #18181b;
+      color: #ffffff;
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+    }
+
+    body.color-edition table.book-formula-table th.qr-th {
+      background: #d71920;
+      color: #ffffff;
+    }
+
+    table.book-formula-table td {
+      border: 1.2px solid #222222;
+      padding: 5px 12px;
+      vertical-align: middle;
+      color: var(--ink);
+    }
+
+    td.formula-col {
+      font-weight: 700;
+      padding-left: 14px;
+    }
+
+    .bullet {
+      display: inline-block;
+      margin-right: 6px;
+      font-weight: 900;
+    }
+
+    td.symbol-col {
+      font-weight: 600;
+    }
+
+    td.unit-col {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Right-hand QR Column Cell */
+    td.qr-col {
+      background: var(--qr-tint);
+      border-left: 2px solid var(--qr-border);
+      padding: 12px 12px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .qr-box-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1.8px dashed var(--qr-border);
+      border-radius: 10px;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 126px;
+      height: 126px;
+    }
+
+    .qr-frame svg {
+      width: 108px;
+      height: 108px;
+      display: block;
+    }
+
+    .qr-cta-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.38;
+    }
+
+    .qr-cta-sub {
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .qr-url-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e293b;
+      text-decoration: none;
+    }
+
+    /* Worked Examples divider mimic at bottom (just like original book!) */
+    .worked-divider {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .worked-slash {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #18181b;
+    }
+
+    .worked-pill {
+      background: #18181b;
+      color: #ffffff;
+      padding: 3px 26px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    body.color-edition .worked-pill {
+      background: #1b2432;
+      border-bottom: 2px solid #d71920;
+    }
+
+    .book-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.1;
+      font-size: 13.5px;
+    }
+    .book-frac .fn { border-bottom: 1.3px solid #111; padding: 0 4px 1px; }
+    .book-frac .fd { padding: 1px 4px 0; }
+
+    .katex {
+      font-size: 1.04em;
+      color: #111111;
+    }
+
+    /* Print optimization for real book typesetting */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .editor-bar {
+        display: none;
+      }
+      .book-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 8mm 10mm;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .book-sheet {
+        padding: 16px 14px;
+      }
+      table.book-formula-table {
+        table-layout: auto;
+        min-width: 620px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TRSP PRINT BOOK CONCEPT SECTION ==================== -->
+  <section class="book-sheet" aria-label="CONCEPT-5 প্যাসকেলের সূত্র সংক্রান্ত">
+
+    <div class="chapter-running-head">অধ্যায়-৫ : পদার্থের অবস্থা ও চাপ</div>
+
+    <div class="concept-banner">CONCEPT-5 : প্যাসকেলের সূত্র সংক্রান্ত</div>
+
+    <div class="sub-ribbon-row">
+      <div class="sub-ribbon">
+        <span class="ribbon-icon">&#10140;</span>
+        <span>প্রয়োজনীয় সূত্রসমূহ</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="book-formula-table">
+        <colgroup>
+          <col style="width: 26%;">
+          <col style="width: 28%;">
+          <col style="width: 17%;">
+          <col style="width: 29%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>সূত্র</th>
+            <th>প্রতীক পরিচিতি</th>
+            <th>একক পরিচিতি</th>
+            <th class="qr-th">ইন্টারেক্টিভ সিমুলেশন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Formula 1 (2 sub-rows) -->
+          <tr>
+            <td class="formula-col" rowspan="2">
+              <span class="bullet">&bull;</span><span class="tex-formula" data-tex="\dfrac{F_1}{F_2} = \dfrac{A_1}{A_2}"><span class="book-frac"><span class="fn">F<sub>1</sub></span><span class="fd">F<sub>2</sub></span></span> = <span class="book-frac"><span class="fn">A<sub>1</sub></span><span class="fd">A<sub>2</sub></span></span></span>
+            </td>
+            <td class="symbol-col">F = বল</td>
+            <td class="unit-col">N</td>
+            <!-- Right-hand QR Column spanning all 7 rows -->
+            <td class="qr-col" rowspan="7">
+              <div class="qr-box-inner">
+                <div class="qr-frame" id="qrMount" aria-label="প্যাসকেলের সূত্র সিমুলেশনের QR কোড"><svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR Code for https://physics.is-cool.dev/Pascales%20Law.html"><rect width="37" height="37" fill="#ffffff"/><path d="M2,2h7v1h-7zM10,2h1v1h-1zM12,2h3v1h-3zM18,2h1v1h-1zM20,2h4v1h-4zM25,2h1v1h-1zM28,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM24,3h3v1h-3zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM13,4h4v1h-4zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM28,4h1v1h-1zM30,4h3v1h-3zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h3v1h-3zM17,5h1v1h-1zM20,5h2v1h-2zM24,5h2v1h-2zM28,5h1v1h-1zM30,5h3v1h-3zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM30,6h3v1h-3zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h3v1h-3zM17,7h4v1h-4zM23,7h2v1h-2zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h7v1h-7zM10,9h2v1h-2zM17,9h5v1h-5zM24,9h2v1h-2zM2,10h1v1h-1zM4,10h2v1h-2zM7,10h3v1h-3zM16,10h2v1h-2zM19,10h2v1h-2zM23,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM33,10h2v1h-2zM2,11h2v1h-2zM11,11h1v1h-1zM13,11h10v1h-10zM24,11h2v1h-2zM28,11h2v1h-2zM31,11h2v1h-2zM34,11h1v1h-1zM2,12h2v1h-2zM6,12h3v1h-3zM10,12h4v1h-4zM15,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM24,12h3v1h-3zM28,12h4v1h-4zM33,12h2v1h-2zM3,13h3v1h-3zM9,13h2v1h-2zM13,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM4,14h1v1h-1zM6,14h3v1h-3zM11,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM26,14h2v1h-2zM30,14h2v1h-2zM2,15h2v1h-2zM6,15h1v1h-1zM9,15h1v1h-1zM15,15h2v1h-2zM22,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM32,15h2v1h-2zM3,16h2v1h-2zM6,16h1v1h-1zM8,16h2v1h-2zM12,16h1v1h-1zM15,16h2v1h-2zM20,16h5v1h-5zM28,16h1v1h-1zM3,17h2v1h-2zM6,17h2v1h-2zM9,17h3v1h-3zM13,17h1v1h-1zM15,17h3v1h-3zM20,17h1v1h-1zM23,17h3v1h-3zM27,17h3v1h-3zM31,17h2v1h-2zM2,18h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h2v1h-2zM14,18h1v1h-1zM16,18h1v1h-1zM22,18h2v1h-2zM26,18h3v1h-3zM30,18h3v1h-3zM2,19h1v1h-1zM5,19h3v1h-3zM10,19h1v1h-1zM13,19h2v1h-2zM17,19h2v1h-2zM22,19h5v1h-5zM28,19h1v1h-1zM30,19h2v1h-2zM33,19h2v1h-2zM2,20h4v1h-4zM8,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM22,20h3v1h-3zM27,20h4v1h-4zM32,20h2v1h-2zM3,21h4v1h-4zM9,21h2v1h-2zM12,21h1v1h-1zM14,21h7v1h-7zM25,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM33,21h1v1h-1zM3,22h2v1h-2zM6,22h1v1h-1zM8,22h2v1h-2zM11,22h3v1h-3zM16,22h1v1h-1zM18,22h1v1h-1zM24,22h2v1h-2zM29,22h1v1h-1zM31,22h3v1h-3zM2,23h4v1h-4zM7,23h1v1h-1zM9,23h2v1h-2zM12,23h2v1h-2zM16,23h4v1h-4zM22,23h1v1h-1zM25,23h2v1h-2zM28,23h2v1h-2zM31,23h2v1h-2zM34,23h1v1h-1zM5,24h1v1h-1zM8,24h3v1h-3zM15,24h3v1h-3zM20,24h7v1h-7zM28,24h2v1h-2zM33,24h2v1h-2zM3,25h1v1h-1zM5,25h2v1h-2zM11,25h3v1h-3zM17,25h1v1h-1zM22,25h1v1h-1zM24,25h4v1h-4zM29,25h3v1h-3zM34,25h1v1h-1zM2,26h1v1h-1zM5,26h2v1h-2zM8,26h5v1h-5zM15,26h1v1h-1zM18,26h2v1h-2zM21,26h1v1h-1zM24,26h1v1h-1zM26,26h6v1h-6zM33,26h2v1h-2zM10,27h4v1h-4zM16,27h3v1h-3zM21,27h3v1h-3zM26,27h1v1h-1zM30,27h2v1h-2zM2,28h7v1h-7zM10,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM19,28h5v1h-5zM25,28h2v1h-2zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h4v1h-4zM15,29h7v1h-7zM25,29h2v1h-2zM30,29h5v1h-5zM2,30h1v1h-1zM4,30h3v1h-3zM8,30h1v1h-1zM11,30h1v1h-1zM14,30h2v1h-2zM18,30h3v1h-3zM24,30h7v1h-7zM32,30h1v1h-1zM34,30h1v1h-1zM2,31h1v1h-1zM4,31h3v1h-3zM8,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h3v1h-3zM18,31h1v1h-1zM21,31h1v1h-1zM23,31h2v1h-2zM29,31h1v1h-1zM33,31h2v1h-2zM2,32h1v1h-1zM4,32h3v1h-3zM8,32h1v1h-1zM10,32h1v1h-1zM13,32h1v1h-1zM16,32h3v1h-3zM22,32h2v1h-2zM28,32h2v1h-2zM31,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM12,33h1v1h-1zM14,33h1v1h-1zM19,33h1v1h-1zM22,33h1v1h-1zM24,33h1v1h-1zM26,33h1v1h-1zM28,33h4v1h-4zM34,33h1v1h-1zM2,34h7v1h-7zM10,34h1v1h-1zM12,34h1v1h-1zM15,34h2v1h-2zM18,34h6v1h-6zM25,34h1v1h-1zM30,34h1v1h-1zM32,34h1v1h-1z" fill="#111111"/></svg></div>
+                <div class="qr-cta-title">সুন্দরভাবে বুঝতে উপরের QR কোডটি স্ক্যান করো!</div>
+                <div class="qr-cta-sub">হাইড্রোলিক প্রেস নিজে চালিয়ে দেখো ও ডায়নামিক সমাধান শেখো</div>
+                <a class="qr-url-pill" href="https://physics.is-cool.dev/Pascales%20Law.html" target="_blank" rel="noopener noreferrer">physics.is-cool.dev</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="symbol-col">A = ক্ষেত্রফল</td>
+            <td class="unit-col">m<sup>2</sup></td>
+          </tr>
+
+          <!-- Formula 2 (2 sub-rows) -->
+          <tr>
+            <td class="formula-col" rowspan="2">
+              <span class="bullet">&bull;</span><span class="tex-formula" data-tex="A = \pi r^2 = \pi \left(\dfrac{d}{2}\right)^2">A = &pi;r<sup>2</sup> = &pi;(<span class="book-frac"><span class="fn">d</span><span class="fd">2</span></span>)<sup>2</sup></span>
+            </td>
+            <td class="symbol-col">r = ব্যাসার্ধ</td>
+            <td class="unit-col">m</td>
+          </tr>
+          <tr>
+            <td class="symbol-col">d = ব্যাস</td>
+            <td class="unit-col">m</td>
+          </tr>
+
+          <!-- Formula 3 (3 sub-rows) -->
+          <tr>
+            <td class="formula-col" rowspan="3">
+              <span class="bullet">&bull;</span><span class="tex-formula" data-tex="W = F l">W = Fl</span>
+            </td>
+            <td class="symbol-col">F = বল</td>
+            <td class="unit-col">N</td>
+          </tr>
+          <tr>
+            <td class="symbol-col"><i>l</i> = দূরত্ব</td>
+            <td class="unit-col">m</td>
+          </tr>
+          <tr>
+            <td class="symbol-col">W = কাজ</td>
+            <td class="unit-col">J</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="worked-divider" aria-hidden="true">
+      <span class="worked-slash">///</span>
+      <span class="worked-pill">Worked Examples</span>
+      <span class="worked-slash">///</span>
+    </div>
+
+  </section>
+
+  <script>
+    (function () {
+      function renderMath() {
+        if (!window.katex) return;
+        document.querySelectorAll('.tex-formula').forEach((el) => {
+          const code = el.getAttribute('data-tex');
+          if (code) {
+            try {
+              window.katex.render(code, el, { throwOnError: false, displayMode: false });
+            } catch (e) {}
+          }
+        });
+      }
+
+      window.addEventListener('load', () => {
+        renderMath();
+      });
+    })();
+  </script>
+</body>
+</html>

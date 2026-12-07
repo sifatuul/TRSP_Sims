@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRSP Book Layout — CONCEPT-2 : ভরবেগের সংরক্ষণসূত্র সংক্রান্ত</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --page-bg: #eef0f4;
+      --paper: #ffffff;
+      --ink: #111111;
+      --muted: #3f3f46;
+      --banner-bg: #18181b;
+      --accent: #18181b;
+      --qr-tint: #f8f9fa;
+      --qr-border: #18181b;
+      --table-head: #f4f4f5;
+      --font-bn: 'Noto Serif Bengali', 'SolaimanLipi', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--page-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 22px 16px 36px;
+      line-height: 1.5;
+    }
+
+    .book-sheet {
+      width: 100%;
+      max-width: 960px;
+      background: var(--paper);
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 24px 32px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .chapter-running-head {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1.8px dotted #222222;
+      margin-bottom: 12px;
+    }
+
+    .concept-banner {
+      background: var(--banner-bg);
+      color: #ffffff;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .sub-ribbon-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sub-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #18181b 0%, #18181b 78%, rgba(24, 24, 27, 0) 100%);
+      color: #ffffff;
+      padding: 4px 36px 4px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .ribbon-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #18181b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.book-formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.8px solid #18181b;
+      font-size: 14px;
+      table-layout: fixed;
+    }
+
+    table.book-formula-table th {
+      background: var(--table-head);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: center;
+      padding: 7px 10px;
+      border: 1.3px solid #18181b;
+      font-size: 14.5px;
+    }
+
+    table.book-formula-table th.qr-th {
+      background: #18181b;
+      color: #ffffff;
+      font-size: 13.5px;
+    }
+
+    table.book-formula-table td {
+      border: 1.2px solid #222222;
+      padding: 4.5px 11px;
+      vertical-align: middle;
+      color: var(--ink);
+    }
+
+    td.formula-col {
+      vertical-align: middle;
+      padding: 12px 14px;
+    }
+
+    .formula-item {
+      margin-bottom: 13px;
+    }
+    .formula-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-desc {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 3px;
+    }
+
+    .formula-eq {
+      padding-left: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .bullet {
+      display: inline-block;
+      margin-right: 6px;
+      font-weight: 900;
+    }
+
+    td.symbol-col {
+      font-weight: 600;
+    }
+
+    td.unit-col {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 600;
+    }
+
+    td.qr-col {
+      background: var(--qr-tint);
+      border-left: 2px solid var(--qr-border);
+      padding: 14px 12px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .qr-box-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1.8px dashed var(--qr-border);
+      border-radius: 10px;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 134px;
+      height: 134px;
+    }
+
+    .qr-frame svg {
+      width: 116px;
+      height: 116px;
+      display: block;
+    }
+
+    .qr-cta-title {
+      font-size: 13.2px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .qr-cta-sub {
+      font-size: 11.4px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .qr-url-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e293b;
+      text-decoration: none;
+    }
+
+    .worked-divider {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .worked-slash {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #18181b;
+    }
+
+    .worked-pill {
+      background: #18181b;
+      color: #ffffff;
+      padding: 3px 26px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    .katex {
+      font-size: 1.02em;
+      color: #111111;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .book-sheet { border: none; box-shadow: none; padding: 8mm 10mm; max-width: 100%; }
+    }
+
+    @media (max-width: 700px) {
+      .book-sheet { padding: 16px 14px; }
+      table.book-formula-table { table-layout: auto; min-width: 660px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="book-sheet" aria-label="CONCEPT-2 ভরবেগের সংরক্ষণসূত্র সংক্রান্ত">
+
+    <div class="chapter-running-head">গাণিতিক পদার্থবিজ্ঞান</div>
+
+    <div class="concept-banner">CONCEPT-2 : ভরবেগের সংরক্ষণসূত্র সংক্রান্ত</div>
+
+    <div class="sub-ribbon-row">
+      <div class="sub-ribbon">
+        <span class="ribbon-icon">&#10140;</span>
+        <span>প্রয়োজনীয় সূত্রসমূহ</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="book-formula-table">
+        <colgroup>
+          <col style="width: 33%;">
+          <col style="width: 24%;">
+          <col style="width: 15%;">
+          <col style="width: 28%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>সূত্র</th>
+            <th>প্রতীক পরিচিতি</th>
+            <th>একক</th>
+            <th class="qr-th">ইন্টারেক্টিভ সিমুলেশন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="formula-col" rowspan="9">
+              <div class="formula-item">
+                <div class="formula-desc"><span class="bullet">&bull;</span>সংঘর্ষের পর দুটি বস্তু আলাদা থাকলে,</div>
+                <div class="formula-eq"><span class="tex-formula" data-tex="m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub></span></div>
+              </div>
+              <div class="formula-item">
+                <div class="formula-desc"><span class="bullet">&bull;</span>সংঘর্ষের পর বস্তু দুটি মিলিত হয়ে গেলে,</div>
+                <div class="formula-eq"><span class="tex-formula" data-tex="m_1 u_1 + m_2 u_2 = (m_1 + m_2) v">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v</span></div>
+              </div>
+              <div class="formula-item">
+                <div class="formula-desc"><span class="bullet">&bull;</span>একক বস্তুর ক্ষেত্রে ভরবেগের সংরক্ষণ সূত্র,</div>
+                <div class="formula-eq"><span class="tex-formula" data-tex="mv - mu = Ft">mv &minus; mu = Ft</span></div>
+              </div>
+            </td>
+            <td class="symbol-col">m<sub>1</sub> = প্রথম বস্তুর ভর</td>
+            <td class="unit-col">kg (কেজি)</td>
+            <td class="qr-col" rowspan="9">
+              <div class="qr-box-inner">
+                <div class="qr-frame" aria-label="সংঘর্ষ ও ভরবেগ সিমুলেশনের QR কোড"><svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR Code for https://physics.is-cool.dev/collision.html"><rect width="33" height="33" fill="#ffffff"/><path d="M2,2h7v1h-7zM14,2h2v1h-2zM18,2h5v1h-5zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h7v1h-7zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h3v1h-3zM14,4h1v1h-1zM18,4h1v1h-1zM20,4h3v1h-3zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h2v1h-2zM13,5h1v1h-1zM15,5h1v1h-1zM19,5h3v1h-3zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h2v1h-2zM18,6h5v1h-5zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h4v1h-4zM15,7h5v1h-5zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h3v1h-3zM17,9h1v1h-1zM20,9h3v1h-3zM2,10h1v1h-1zM4,10h5v1h-5zM11,10h1v1h-1zM13,10h4v1h-4zM19,10h1v1h-1zM21,10h1v1h-1zM24,10h5v1h-5zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM14,11h2v1h-2zM18,11h1v1h-1zM20,11h7v1h-7zM30,11h1v1h-1zM2,12h1v1h-1zM4,12h2v1h-2zM7,12h2v1h-2zM13,12h1v1h-1zM17,12h2v1h-2zM22,12h4v1h-4zM2,13h1v1h-1zM5,13h1v1h-1zM12,13h1v1h-1zM20,13h2v1h-2zM26,13h2v1h-2zM29,13h1v1h-1zM4,14h2v1h-2zM7,14h2v1h-2zM10,14h1v1h-1zM12,14h1v1h-1zM14,14h6v1h-6zM25,14h1v1h-1zM27,14h2v1h-2zM2,15h1v1h-1zM4,15h1v1h-1zM9,15h1v1h-1zM12,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM20,15h7v1h-7zM30,15h1v1h-1zM3,16h2v1h-2zM8,16h1v1h-1zM11,16h3v1h-3zM16,16h3v1h-3zM22,16h2v1h-2zM25,16h4v1h-4zM3,17h3v1h-3zM7,17h1v1h-1zM9,17h4v1h-4zM17,17h1v1h-1zM22,17h1v1h-1zM24,17h1v1h-1zM29,17h1v1h-1zM2,18h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM11,18h1v1h-1zM14,18h3v1h-3zM19,18h1v1h-1zM21,18h1v1h-1zM25,18h1v1h-1zM27,18h2v1h-2zM2,19h2v1h-2zM5,19h2v1h-2zM9,19h1v1h-1zM12,19h1v1h-1zM14,19h2v1h-2zM18,19h1v1h-1zM21,19h1v1h-1zM24,19h3v1h-3zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h2v1h-2zM8,20h1v1h-1zM12,20h3v1h-3zM16,20h2v1h-2zM19,20h1v1h-1zM22,20h2v1h-2zM26,20h1v1h-1zM28,20h1v1h-1zM2,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM10,21h1v1h-1zM13,21h2v1h-2zM16,21h3v1h-3zM20,21h2v1h-2zM24,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h3v1h-3zM15,22h2v1h-2zM19,22h2v1h-2zM22,22h5v1h-5zM28,22h3v1h-3zM10,23h2v1h-2zM14,23h2v1h-2zM18,23h5v1h-5zM26,23h5v1h-5zM2,24h7v1h-7zM11,24h1v1h-1zM16,24h2v1h-2zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h3v1h-3zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h3v1h-3zM14,25h1v1h-1zM17,25h2v1h-2zM21,25h2v1h-2zM26,25h1v1h-1zM29,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM10,26h2v1h-2zM14,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h3v1h-3zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h3v1h-3zM15,27h1v1h-1zM18,27h1v1h-1zM20,27h2v1h-2zM23,27h1v1h-1zM27,27h4v1h-4zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h1v1h-1zM15,28h6v1h-6zM22,28h8v1h-8zM2,29h1v1h-1zM8,29h1v1h-1zM13,29h2v1h-2zM16,29h1v1h-1zM18,29h1v1h-1zM22,29h1v1h-1zM24,29h1v1h-1zM26,29h2v1h-2zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h2v1h-2zM14,30h2v1h-2zM19,30h1v1h-1zM21,30h1v1h-1zM23,30h2v1h-2zM26,30h3v1h-3z" fill="#111111"/></svg></div>
+                <div class="qr-cta-title">সুন্দরভাবে বুঝতে উপরের QR কোডটি স্ক্যান করো!</div>
+                <div class="qr-cta-sub">গাড়ির সংঘর্ষ ও ভরবেগের সংরক্ষণ নিজে চালিয়ে দেখো ও ডায়নামিক সমাধান শেখো</div>
+                <a class="qr-url-pill" href="https://physics.is-cool.dev/collision.html" target="_blank" rel="noopener noreferrer">physics.is-cool.dev</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="symbol-col">m<sub>2</sub> = দ্বিতীয় বস্তুর ভর</td>
+            <td class="unit-col">kg (কেজি)</td>
+          </tr>
+          <tr>
+            <td class="symbol-col">u<sub>1</sub> = প্রথম বস্তুর আদিবেগ</td>
+            <td class="unit-col">ms<sup>&minus;1</sup></td>
+          </tr>
+          <tr>
+            <td class="symbol-col">u<sub>2</sub> = দ্বিতীয় বস্তুর আদিবেগ</td>
+            <td class="unit-col">ms<sup>&minus;1</sup></td>
+          </tr>
+          <tr>
+            <td class="symbol-col">v<sub>1</sub> = প্রথম বস্তুর শেষবেগ</td>
+            <td class="unit-col">ms<sup>&minus;1</sup></td>
+          </tr>
+          <tr>
+            <td class="symbol-col">v<sub>2</sub> = দ্বিতীয় বস্তুর শেষবেগ</td>
+            <td class="unit-col">ms<sup>&minus;1</sup></td>
+          </tr>
+          <tr>
+            <td class="symbol-col">v = মিলিত বস্তুর বেগ</td>
+            <td class="unit-col">ms<sup>&minus;1</sup></td>
+          </tr>
+          <tr>
+            <td class="symbol-col">F = প্রযুক্ত বল</td>
+            <td class="unit-col">N (নিউটন)</td>
+          </tr>
+          <tr>
+            <td class="symbol-col">t = সময়</td>
+            <td class="unit-col">s (সেকেন্ড)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="worked-divider" aria-hidden="true">
+      <span class="worked-slash">///</span>
+      <span class="worked-pill">Worked Examples</span>
+      <span class="worked-slash">///</span>
+    </div>
+
+  </section>
+
+  <script>
+    (function () {
+      window.addEventListener('load', () => {
+        if (!window.katex) return;
+        document.querySelectorAll('.tex-formula').forEach((el) => {
+          const code = el.getAttribute('data-tex');
+          if (code) {
+            try { window.katex.render(code, el, { throwOnError: false, displayMode: false }); } catch (e) {}
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
